@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Dataset Overview{% endblock %}
+{% block content %}
+<h2>Dataset Overview</h2>
+<p class="text-muted">Musical Instrument Chord Classification — 859 klip audio, kelas Major &amp; Minor</p>
+<hr>
+
+{% if not stats %}
+<div class="alert alert-warning">
+ Manifest dataset (<code>dataset/dataset_manifest.csv</code>) belum ditemukan.
+ Jalankan <code>notebooks/01_EDA.ipynb</code> atau <code>python run.py --stage eda</code> terlebih dahulu.
+</div>
+{% else %}
+<div class="row g-3 mb-3">
+ <div class="col-md-3 col-6">
+ <div class="metric-card"><div class="metric-label">Jumlah Kelas</div><div class="metric-value">{{ stats.n_classes }}</div></div>
+ </div>
+ <div class="col-md-3 col-6">
+ <div class="metric-card"><div class="metric-label">Total Audio</div><div class="metric-value">{{ stats.total }}</div></div>
+ </div>
+ <div class="col-md-3 col-6">
+ <div class="metric-card"><div class="metric-label">Durasi Rata-rata</div><div class="metric-value">{{ stats.avg_duration }} s</div></div>
+ </div>
+ <div class="col-md-3 col-6">
+ <div class="metric-card"><div class="metric-label">Sample Rate</div><div class="metric-value">{{ stats.sample_rate }} Hz</div></div>
+ </div>
+</div>
+
+<div class="row g-3">
+ <div class="col-lg-6">
+ <div class="card">
+ <h5>Distribusi Kelas</h5>
+ {{ class_chart|safe }}
+ </div>
+ </div>
+ <div class="col-lg-6">
+ <div class="card">
+ <h5>Distribusi Durasi</h5>
+ {{ duration_chart|safe }}
+ </div>
+ </div>
+</div>
+{% endif %}
+
+{% if figures.waveform or figures.spectrogram or figures.melspectrogram %}
+<div class="card">
+ <h5>Contoh Sinyal Audio per Kelas</h5>
+ <div class="row g-3">
+ {% if figures.waveform %}
+ <div class="col-lg-4"><p class="text-muted small mb-1">Waveform</p><img class="fig" src="{{ url_for('serve_figure', filename='03_sample_waveform.png') }}"></div>
+ {% endif %}
+ {% if figures.spectrogram %}
+ <div class="col-lg-4"><p class="text-muted small mb-1">Spectrogram (STFT)</p><img class="fig" src="{{ url_for('serve_figure', filename='04_sample_spectrogram.png') }}"></div>
+ {% endif %}
+ {% if figures.melspectrogram %}
+ <div class="col-lg-4"><p class="text-muted small mb-1">Mel-Spectrogram</p><img class="fig" src="{{ url_for('serve_figure', filename='05_sample_melspectrogram.png') }}"></div>
+ {% endif %}
+ </div>
+</div>
+{% else %}
+<div class="alert alert-info mb-0">Figure contoh belum tersedia — jalankan tahap EDA terlebih dahulu.</div>
+{% endif %}
+{% endblock %}

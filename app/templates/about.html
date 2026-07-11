@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h2>About This Project</h2>
+<div class="card">
+<h3>Musical Instrument Chord Classification</h3>
+<p>Proyek ini merupakan sistem klasifikasi <strong>kualitas chord musik (Major vs Minor)</strong>
+dari sinyal audio, dibangun sebagai proyek pembelajaran <em>Audio Signal Processing</em>
+dan <em>Music Information Retrieval (MIR)</em>.</p>
+
+<p><strong>Dataset:</strong>
+<a href="https://www.kaggle.com/datasets/deepcontractor/musical-instrument-chord-classification" target="_blank">
+Musical Instrument Chord Classification — Kaggle</a>
+(859 klip audio <code>.wav</code>, kelas <code>Major</code> dan <code>Minor</code>)</p>
+
+<hr>
+<h4>Metodologi</h4>
+<ol>
+ <li><strong>Preprocessing</strong> — resampling, mono conversion, silence trimming, normalisasi amplitudo, padding/truncating (librosa).</li>
+ <li><strong>Feature Extraction</strong> — RMS Energy, Zero Crossing Rate, Spectral Centroid/Bandwidth/Contrast, Chroma, 20-MFCC (mean/std/max/min).</li>
+ <li><strong>Traditional ML</strong> — SVM &amp; Random Forest dengan GridSearchCV.</li>
+ <li><strong>Deep Learning</strong> — CNN pada mel-spectrogram (Conv2D, BatchNorm, MaxPooling, GlobalAveragePooling, Dropout, Dense).</li>
+ <li><strong>Perbandingan fitur</strong> — MFCC vs Chroma vs MFCC+Chroma pada model yang sama.</li>
+ <li><strong>Evaluasi</strong> — Accuracy, Precision, Recall, F1, ROC Curve, Confusion Matrix, Grad-CAM.</li>
+</ol>
+
+<hr>
+<h4>Tech Stack</h4>
+<ul>
+ <li><strong>Audio processing:</strong> Librosa, SoundFile</li>
+ <li><strong>Traditional ML:</strong> Scikit-learn (SVM, Random Forest, GridSearchCV)</li>
+ <li><strong>Deep Learning:</strong> TensorFlow / Keras</li>
+ <li><strong>Dashboard:</strong> Flask, Plotly</li>
+ <li><strong>Data:</strong> NumPy, Pandas</li>
+</ul>
+
+<hr>
+<h4>Ringkasan Hasil Utama</h4>
+<ul>
+ <li><strong>SVM</strong> mencapai akurasi tertinggi di antara model klasik: <strong>77.9%</strong></li>
+ <li><strong>Chroma-only</strong> features (48 kolom) mengungguli MFCC-only maupun MFCC+Chroma pada eksperimen Tahap 7: <strong>81.4%</strong></li>
+ <li><strong>CNN</strong> pada mel-spectrogram mentah tertinggal (<strong>61.0%</strong>) — mengindikasikan bahwa fitur
+ music-theoretic eksplisit (Chroma) lebih efektif untuk tugas ini dibanding representasi
+ tekstur spektral generik, terutama dengan ukuran dataset yang terbatas (~860 klip).</li>
+</ul>
+
+<hr>
+<h4>Project Info</h4>
+<p>Dibuat sebagai proyek tugas kuliah — <em>Informatika, Fakultas MIPA, Universitas Udayana</em>.</p>
+</div>
+{% endblock %}

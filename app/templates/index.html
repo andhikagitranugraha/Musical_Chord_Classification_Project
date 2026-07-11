@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Home — Musical Chord Classification{% endblock %}
+{% block content %}
+<h1 class="fw-bold mb-0">Musical Chord Classification</h1>
+<p class="text-muted">Klasifikasi kualitas chord (Major / Minor) dari sinyal audio menggunakan Machine Learning &amp; Deep Learning</p>
+<hr>
+
+<div class="row g-4">
+ <div class="col-lg-8">
+ <div class="card">
+ <h4>Deskripsi Proyek</h4>
+ <p>Proyek ini membangun sistem klasifikasi <strong>kualitas chord musik</strong>
+ (Major vs Minor) dari sinyal audio mentah. Pipeline mencakup preprocessing sinyal,
+ ekstraksi fitur audio (MFCC, Chroma, fitur spektral), pemodelan Machine Learning
+ tradisional (SVM, Random Forest) dan Deep Learning (CNN pada mel-spectrogram),
+ hingga evaluasi dan perbandingan menyeluruh.</p>
+
+ <h4 class="mt-3">Tujuan</h4>
+ <ul>
+ <li>Mengklasifikasikan chord audio ke dalam kelas <strong>Major</strong> atau <strong>Minor</strong>.</li>
+ <li>Membandingkan performa model <em>traditional ML</em> vs <em>deep learning</em>.</li>
+ <li>Menganalisis kontribusi setiap keluarga fitur audio (MFCC vs Chroma) terhadap akurasi klasifikasi chord.</li>
+ </ul>
+
+ <h4 class="mt-3">Dataset</h4>
+ <p><strong>Musical Instrument Chord Classification</strong> (Kaggle) — 859 klip audio
+ <code>.wav</code>, mono, 44.1kHz, ±2.2 detik per klip, terbagi ke dalam 2 kelas:
+ <code>Major</code> (502 klip) dan <code>Minor</code> (357 klip).</p>
+ </div>
+ </div>
+
+ <div class="col-lg-4">
+ <div class="card">
+ <h4>Statistik Cepat</h4>
+ <div class="row g-2">
+ <div class="col-6">
+ <div class="metric-card">
+ <div class="metric-label">Total Audio</div>
+ <div class="metric-value">{{ total }}</div>
+ </div>
+ </div>
+ <div class="col-6">
+ <div class="metric-card">
+ <div class="metric-label">Jumlah Kelas</div>
+ <div class="metric-value">2</div>
+ </div>
+ </div>
+ {% if best_model %}
+ <div class="col-12 mt-2">
+ <div class="metric-card">
+ <div class="metric-label">Best Traditional ML ({{ best_model.name }})</div>
+ <div class="metric-value">{{ "%.1f"|format(best_model.accuracy) }}%</div>
+ </div>
+ </div>
+ {% endif %}
+ {% if cnn_acc %}
+ <div class="col-12 mt-2">
+ <div class="metric-card">
+ <div class="metric-label">CNN Accuracy</div>
+ <div class="metric-value">{{ cnn_acc }}</div>
+ </div>
+ </div>
+ {% endif %}
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="card">
+ <h4>Diagram Alur Sistem</h4>
+ <div class="flow-diagram">
+ <div class="flow-node">Audio Input<br>(.wav)</div>
+ <div class="flow-arrow">&rarr;</div>
+ <div class="flow-node">Preprocessing<br>(resample, trim, normalize)</div>
+ <div class="flow-arrow">&rarr;</div>
+ <div class="flow-node">Feature Extraction<br>(MFCC, Chroma, Spectral)</div>
+ <div class="flow-arrow">&rarr;</div>
+ <div class="flow-node">SVM / Random Forest<br>atau CNN</div>
+ <div class="flow-arrow">&rarr;</div>
+ <div class="flow-node">Prediksi:<br>Major / Minor</div>
+ </div>
+</div>
+
+<div class="alert alert-info">
+ Gunakan menu <strong>Feature Extraction</strong> atau <strong>CNN Prediction</strong> di atas
+ untuk mengunggah file audio Anda sendiri dan melihat prediksi langsung.
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Model Comparison{% endblock %}
+{% block content %}
+<h2>Model Comparison</h2>
+<p class="text-muted">Perbandingan menyeluruh: SVM vs Random Forest vs CNN, dan MFCC vs Chroma vs MFCC+Chroma</p>
+<hr>
+
+{% if not table_rows %}
+<div class="alert alert-warning">Belum ada hasil training tersimpan. Jalankan seluruh notebook/skrip training terlebih dahulu.</div>
+{% else %}
+<div class="card">
+ <h5>Tabel Perbandingan Model</h5>
+ <div class="table-responsive">
+ <table class="table table-striped">
+ <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>Train Time (s)</th><th>Inference Time (s)</th></tr></thead>
+ <tbody>
+ {% for row in table_rows %}
+ <tr>
+ <td>{{ row.Model }}</td><td>{{ row.Accuracy }}</td><td>{{ row.Precision }}</td>
+ <td>{{ row.Recall }}</td><td>{{ row.F1 }}</td>
+ <td>{{ row["Train Time (s)"] }}</td><td>{{ row["Inference Time (s)"] }}</td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+</div>
+
+<div class="card">
+ <h5>Bar Chart: Accuracy / Precision / Recall / F1</h5>
+ {{ bar_chart|safe }}
+</div>
+
+<div class="row g-3">
+ <div class="col-lg-6">
+ <div class="card"><h5>Training Time</h5>{{ train_time_chart|safe }}</div>
+ </div>
+ <div class="col-lg-6">
+ <div class="card"><h5>Inference Time</h5>{{ infer_time_chart|safe }}</div>
+ </div>
+</div>
+
+<div class="card">
+ <h5>Radar Chart: Perbandingan Multi-Metrik</h5>
+ {{ radar_chart|safe }}
+</div>
+{% endif %}
+
+<hr>
+<h3>Eksperimen Fitur: MFCC vs Chroma vs MFCC+Chroma</h3>
+{% if not feat_rows %}
+<div class="alert alert-warning">Hasil eksperimen perbandingan fitur belum tersedia.</div>
+{% else %}
+<div class="card">
+ <div class="table-responsive">
+ <table class="table table-striped">
+ <thead><tr><th>Experiment</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th># Features</th><th>Train Time (s)</th><th>Inference Time (s)</th></tr></thead>
+ <tbody>
+ {% for row in feat_rows %}
+ <tr>
+ <td>{{ row.experiment }}</td><td>{{ row.accuracy }}</td><td>{{ row.precision }}</td>
+ <td>{{ row.recall }}</td><td>{{ row.f1 }}</td><td>{{ row.n_features }}</td>
+ <td>{{ row.train_time_sec }}</td><td>{{ row.inference_time_sec }}</td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+</div>
+
+<div class="card">
+ {{ feat_chart|safe }}
+</div>
+
+{% if best_feat %}
+<div class="alert alert-success">
+ <strong>{{ best_feat.experiment }}</strong> memberikan akurasi tertinggi ({{ "%.1f"|format(best_feat.accuracy) }}%)
+ dengan hanya {{ best_feat.n_features }} fitur.
+</div>
+{% endif %}
+
+<div class="alert alert-info">
+ <strong>Mengapa Chroma sering lebih unggul dari MFCC untuk klasifikasi chord?</strong>
+ MFCC dirancang untuk merepresentasikan <em>timbre</em> (warna suara/instrumen), sedangkan
+ Chroma secara eksplisit memetakan energi ke 12 kelas pitch (C, C#, D, ..., B) — representasi
+ yang jauh lebih dekat dengan struktur harmoni sebuah chord. Karena perbedaan chord Major vs
+ Minor terletak pada <strong>posisi interval nada ke-3</strong> dalam 12 pitch class tersebut,
+ fitur Chroma memberi model sinyal yang jauh lebih langsung dibandingkan MFCC yang lebih
+ menonjolkan karakter spektral umum.
+</div>
+{% endif %}
+{% endblock %}

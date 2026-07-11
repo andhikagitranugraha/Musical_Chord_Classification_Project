@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Musical Chord Classification{% endblock %}</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+ <div class="container-fluid">
+ <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">Chord Classifier</a>
+ <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+ <span class="navbar-toggler-icon"></span>
+ </button>
+ <div class="collapse navbar-collapse" id="navMenu">
+ <ul class="navbar-nav ms-auto">
+ <li class="nav-item"><a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{{ url_for('home') }}">Home</a></li>
+ <li class="nav-item"><a class="nav-link {% if request.path == '/dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Dataset Overview</a></li>
+ <li class="nav-item"><a class="nav-link {% if request.path == '/feature-extraction' %}active{% endif %}" href="{{ url_for('feature_extraction') }}">Feature Extraction</a></li>
+ <li class="nav-item"><a class="nav-link {% if request.path == '/traditional-ml' %}active{% endif %}" href="{{ url_for('traditional_ml') }}">Traditional ML</a></li>
+ <li class="nav-item"><a class="nav-link {% if request.path == '/cnn-prediction' %}active{% endif %}" href="{{ url_for('cnn_prediction') }}">CNN Prediction</a></li>
+ <li class="nav-item"><a class="nav-link {% if request.path == '/model-comparison' %}active{% endif %}" href="{{ url_for('model_comparison') }}">Model Comparison</a></li>
+ <li class="nav-item"><a class="nav-link {% if request.path == '/about' %}active{% endif %}" href="{{ url_for('about') }}">About</a></li>
+ </ul>
+ </div>
+ </div>
+</nav>
+
+<main class="container-fluid px-4 py-4">
+ {% block content %}{% endblock %}
+</main>
+
+<footer class="text-center text-muted py-4 small">
+ Musical Chord Classification
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Musical Chord Classification Project — dependencies
+#
+# Python compatibility note (TensorFlow):
+# TensorFlow's PyPI wheels only support a moving window of Python versions
+# (historically ~3 versions back from the newest release), NOT a single
+# fixed version like 3.11. Pinning `tensorflow-cpu==2.21.0` forced 3.11
+# specifically because that exact release only shipped wheels for 3.11/3.12.
+# Below we pin a *minimum* version instead of an exact one, so `pip` can
+# resolve whichever TensorFlow release actually has a wheel for the Python
+# interpreter you're using (3.10, 3.11, 3.12, ...). If you're on a brand-new
+# Python (e.g. the very latest release), TensorFlow may not have wheels for
+# it yet — in that case use a slightly older Python (3.10–3.12 is the safest
+# range as of writing) rather than downgrading Python system-wide.
+#
+# After editing this file, always reinstall with:
+#   pip install -r requirements.txt
+
+# Audio processing
+librosa>=0.10,<1.0
+soundfile>=0.12
+
+# Data science
+numpy>=1.26,<3.0
+pandas>=2.0,<3.0
+scikit-learn>=1.4,<2.0
+joblib>=1.3
+
+# Deep learning
+# `tensorflow` already includes CPU support on every platform; it also
+# picks up GPU support automatically on Linux/Windows if CUDA/cuDNN are
+# present, so there's no need for the separate `tensorflow-cpu` package.
+tensorflow>=2.16
+
+# Visualization
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.20
+
+# Notebooks (optional — only needed to open/run the notebooks/ folder)
+jupyter>=1.0
+nbformat>=5.10
+
+# Dashboard (Flask, replaces the previous Streamlit dashboard)
+flask>=3.0
+
+# Dataset download (optional, only needed for `kaggle datasets download`)
+kaggle>=1.6

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}CNN Prediction{% endblock %}
+{% block content %}
+<h2>CNN Prediction (Mel-Spectrogram)</h2>
+<p class="text-muted">Klasifikasi chord menggunakan Convolutional Neural Network pada mel-spectrogram</p>
+<hr>
+
+{% if cnn_results %}
+<h4>Performa Model CNN (Test Set)</h4>
+<div class="row g-3 mb-3">
+ <div class="col-md-3 col-6"><div class="metric-card"><div class="metric-label">Accuracy</div><div class="metric-value">{{ "%.1f"|format(cnn_results.accuracy*100) }}%</div></div></div>
+ <div class="col-md-3 col-6"><div class="metric-card"><div class="metric-label">Precision</div><div class="metric-value">{{ "%.1f"|format(cnn_results.precision*100) }}%</div></div></div>
+ <div class="col-md-3 col-6"><div class="metric-card"><div class="metric-label">Recall</div><div class="metric-value">{{ "%.1f"|format(cnn_results.recall*100) }}%</div></div></div>
+ <div class="col-md-3 col-6"><div class="metric-card"><div class="metric-label">F1-Score</div><div class="metric-value">{{ "%.1f"|format(cnn_results.f1*100) }}%</div></div></div>
+</div>
+<p class="text-muted small">CNN tampil lebih rendah dari SVM/Random Forest pada dataset ini — lihat halaman
+<a href="{{ url_for('model_comparison') }}">Model Comparison</a> untuk analisis lengkapnya.</p>
+{% endif %}
+
+<hr>
+<div class="card">
+ <form method="post" enctype="multipart/form-data" class="row g-2 align-items-end">
+ <div class="col-md-8">
+ <label class="form-label">Upload file audio (.wav)</label>
+ <input class="form-control" type="file" name="audio_file" accept=".wav" required>
+ </div>
+ <div class="col-md-4">
+ <button type="submit" class="btn btn-brand w-100">Prediksi dengan CNN</button>
+ </div>
+ </form>
+</div>
+
+{% if error %}
+<div class="alert alert-warning">{{ error }}</div>
+{% endif %}
+
+{% if prediction %}
+<div class="row g-3">
+ <div class="col-lg-6">
+ <div class="card">
+ <h5>Mel-Spectrogram Input</h5>
+ <img class="fig" src="{{ mel_plot }}">
+ </div>
+ </div>
+ <div class="col-lg-6">
+ <div class="card">
+ <h5>Hasil Prediksi</h5>
+ <div class="alert alert-success"><strong>Prediksi: {{ prediction.label }}</strong></div>
+ <div class="metric-card mb-3">
+ <div class="metric-label">Confidence Score</div>
+ <div class="metric-value">{{ "%.1f"|format(prediction.confidence) }}%</div>
+ </div>
+ <p class="mb-1">Major: {{ "%.1f"|format(prediction.p_major) }}%</p>
+ <div class="progress mb-2"><div class="progress-bar" style="width: {{ prediction.p_major }}%"></div></div>
+ <p class="mb-1">Minor: {{ "%.1f"|format(prediction.p_minor) }}%</p>
+ <div class="progress mb-3"><div class="progress-bar bg-warning" style="width: {{ prediction.p_minor }}%"></div></div>
+
+ <a class="btn btn-brand" href="{{ url_for('cnn_prediction_download',
+ filename=filename, label=prediction.label,
+ confidence='%.4f'|format(prediction.confidence/100),
+ p_major='%.4f'|format(prediction.p_major/100),
+ p_minor='%.4f'|format(prediction.p_minor/100)) }}">
+ Download Hasil Prediksi (CSV)
+ </a>
+ </div>
+ </div>
+</div>
+{% elif not error %}
+<div class="alert alert-info">Unggah file <code>.wav</code> untuk mendapatkan prediksi CNN.</div>
+{% endif %}
+
+<hr>
+<details class="card">
+ <summary>Grad-CAM (interpretability)</summary>
+ {% if gradcam_exists %}
+ <img class="fig mt-2" src="{{ url_for('serve_figure', filename='18_cnn_gradcam.png') }}">
+ <p class="text-muted small mt-1">Grad-CAM menyorot area mel-spectrogram yang paling berkontribusi pada keputusan CNN</p>
+ {% else %}
+ <p class="mt-2">Grad-CAM belum tersedia.</p>
+ {% endif %}
+</details>
+{% endblock %}

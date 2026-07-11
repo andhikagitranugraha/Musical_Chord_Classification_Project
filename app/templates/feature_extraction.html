@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Feature Extraction{% endblock %}
+{% block content %}
+<h2>Feature Extraction &amp; Visualization</h2>
+<p class="text-muted">Unggah file audio (.wav) untuk melihat waveform, mel-spectrogram, MFCC, chroma, dan fitur spektral lainnya</p>
+<hr>
+
+<div class="card">
+ <form method="post" enctype="multipart/form-data" class="row g-2 align-items-end">
+ <div class="col-md-8">
+ <label class="form-label">Upload file audio (.wav)</label>
+ <input class="form-control" type="file" name="audio_file" accept=".wav" required>
+ </div>
+ <div class="col-md-4">
+ <button type="submit" class="btn btn-brand w-100">Analisis Audio</button>
+ </div>
+ </form>
+</div>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+{% if plots %}
+<div class="card">
+ <p class="mb-1"><strong>File:</strong> {{ filename }}</p>
+</div>
+
+<h4 class="mt-4">Visualisasi Sinyal</h4>
+<div class="row g-3">
+ <div class="col-lg-6">
+ <div class="card"><img class="fig" src="{{ plots.waveform }}"></div>
+ <div class="card"><img class="fig" src="{{ plots.rms }}"></div>
+ </div>
+ <div class="col-lg-6">
+ <div class="card"><img class="fig" src="{{ plots.mel }}"></div>
+ <div class="card"><img class="fig" src="{{ plots.zcr }}"></div>
+ </div>
+</div>
+
+<h4>MFCC &amp; Chroma</h4>
+<div class="row g-3">
+ <div class="col-lg-6"><div class="card"><img class="fig" src="{{ plots.mfcc }}"></div></div>
+ <div class="col-lg-6"><div class="card"><img class="fig" src="{{ plots.chroma }}"></div></div>
+</div>
+
+<h4>Spectral Features</h4>
+<div class="row g-3">
+ <div class="col-lg-6"><div class="card"><img class="fig" src="{{ plots.centroid }}"></div></div>
+ <div class="col-lg-6"><div class="card"><img class="fig" src="{{ plots.contrast }}"></div></div>
+</div>
+
+<div class="alert alert-info">
+  Untuk mendapatkan <strong>prediksi chord</strong> dari file ini, buka halaman
+ <a href="{{ url_for('traditional_ml') }}">Traditional ML</a> (SVM/Random Forest) atau
+ <a href="{{ url_for('cnn_prediction') }}">CNN Prediction</a>.
+</div>
+{% elif not error %}
+<div class="alert alert-info">Unggah file <code>.wav</code> untuk memulai analisis fitur audio.</div>
+{% endif %}
+{% endblock %}

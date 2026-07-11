@@ -1,0 +1,195 @@
+/* app/static/style.css — dark theming for the Chord Classification dashboard */
+
+:root {
+  --bg: #0F1115;
+  --bg-elevated: #171A21;
+  --bg-elevated-2: #1D2128;
+  --border: #2A2E37;
+  --text: #E5E7EB;
+  --text-muted: #8B93A1;
+  --accent: #6C8CFF;
+  --accent-hover: #8AA3FF;
+  --success: #34C77B;
+  --warning: #E8B339;
+  --danger: #EF6461;
+
+  /* Override Bootstrap's own color variables so every inherited element
+     (p, li, strong, table cells, etc.) picks up dark-theme colors instead
+     of Bootstrap's near-black defaults */
+  --bs-body-color: #E5E7EB;
+  --bs-body-color-rgb: 229, 231, 235;
+  --bs-body-bg: #0F1115;
+  --bs-body-bg-rgb: 15, 17, 21;
+  --bs-emphasis-color: #FFFFFF;
+  --bs-secondary-color: #8B93A1;
+  --bs-secondary-bg: #1D2128;
+  --bs-tertiary-color: #8B93A1;
+  --bs-tertiary-bg: #171A21;
+  --bs-heading-color: #E5E7EB;
+  --bs-link-color: #6C8CFF;
+  --bs-link-hover-color: #8AA3FF;
+  --bs-border-color: #2A2E37;
+  --bs-border-color-translucent: #2A2E37;
+}
+
+* { scrollbar-color: #3A3F4B var(--bg); }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+
+p, li, span, label, td, th, strong, em, small {
+  color: inherit;
+}
+
+.card, .card p, .card li, .card span, .card strong, .card em {
+  color: var(--text);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  font-weight: 600;
+}
+
+hr { border-color: var(--border); opacity: 1; }
+
+.text-muted { color: var(--text-muted) !important; }
+
+/* Navbar */
+.app-navbar {
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+.app-navbar .navbar-brand { color: var(--text); }
+.app-navbar .nav-link { color: var(--text-muted); font-weight: 500; }
+.app-navbar .nav-link:hover { color: var(--text); }
+.app-navbar .nav-link.active { color: var(--accent); }
+
+/* Cards */
+.card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: none;
+  margin-bottom: 1.5rem;
+}
+
+.metric-card {
+  background-color: var(--bg-elevated-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  text-align: center;
+}
+
+.metric-card .metric-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.metric-card .metric-value {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+/* Buttons */
+.btn-brand {
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  background-color: transparent;
+}
+.btn-brand:hover {
+  background-color: var(--accent);
+  color: #0F1115;
+}
+
+/* Flow diagram */
+.flow-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.flow-node {
+  background-color: var(--bg-elevated-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  text-align: center;
+  white-space: pre-line;
+  color: var(--text);
+}
+.flow-arrow { font-size: 1.3rem; color: var(--accent); }
+
+/* Progress bars */
+.progress {
+  height: 1.1rem;
+  background-color: var(--bg-elevated-2);
+}
+.progress-bar { background-color: var(--accent); }
+.progress-bar.bg-warning { background-color: var(--warning) !important; }
+
+img.fig {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+/* Form controls */
+.form-control, .form-select {
+  background-color: var(--bg-elevated-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.form-control:focus, .form-select:focus {
+  background-color: var(--bg-elevated-2);
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: 0 0 0 0.2rem rgba(108, 140, 255, 0.15);
+}
+.form-control::placeholder { color: var(--text-muted); }
+.form-label { color: var(--text-muted); font-size: 0.9rem; }
+
+/* Alerts */
+.alert { border: 1px solid var(--border); }
+.alert-info { background-color: rgba(108, 140, 255, 0.1); color: var(--text); border-color: rgba(108, 140, 255, 0.3); }
+.alert-warning { background-color: rgba(232, 179, 57, 0.1); color: var(--text); border-color: rgba(232, 179, 57, 0.3); }
+.alert-danger { background-color: rgba(239, 100, 97, 0.1); color: var(--text); border-color: rgba(239, 100, 97, 0.3); }
+.alert-success { background-color: rgba(52, 199, 123, 0.1); color: var(--text); border-color: rgba(52, 199, 123, 0.3); }
+
+/* Table */
+.table { color: var(--text); border-color: var(--border); }
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: var(--bg-elevated-2);
+  color: var(--text);
+}
+.table thead th { border-bottom-color: var(--border); color: var(--text-muted); font-weight: 600; }
+.table td, .table th { border-color: var(--border); }
+
+/* Details/summary */
+details.card summary, .card summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+pre {
+  background-color: var(--bg-elevated-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--text-muted);
+}
+
+footer { color: var(--text-muted); }
